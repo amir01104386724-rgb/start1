@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>تجهيز بوتك المجاني</title>
+    <script src="https://telegram.org"></script>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            background: radial-gradient(circle at top, #182342 0%, #090c16 100%);
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 18px 14px 32px;
+            color: #eef2ff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 430px;
+            background: rgba(19, 27, 50, 0.86);
+            border: 1px solid rgba(99, 132, 255, 0.28);
+            border-radius: 22px;
+            padding: 22px 18px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(46, 204, 113, 0.14);
+            color: #2ecc71;
+            border: 1px solid rgba(46, 204, 113, 0.4);
+            padding: 3px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .header { text-align: center; margin-bottom: 18px; }
+        h1 { font-size: 22px; color: #ffffff; margin: 4px 0; }
+        .subtitle { color: #94a3b8; font-size: 13px; margin: 0; }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #2ecc71;
+            margin: 18px 0 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .info-box {
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px dashed rgba(46, 204, 113, 0.55);
+            border-radius: 14px;
+            padding: 12px 14px;
+            font-size: 12.5px;
+            line-height: 1.85;
+            color: #d1fae5;
+        }
+        .input-group { margin-bottom: 13px; }
+        .input-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #cbd5e1;
+        }
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 11px;
+            border: 1px solid rgba(120, 148, 255, 0.28);
+            background: rgba(7, 10, 20, 0.65);
+            color: #fff;
+            font-family: 'Cairo', sans-serif;
+            font-size: 13.5px;
+            outline: none;
+            transition: 0.2s;
+        }
+        .input-group input:focus, .input-group select:focus {
+            border-color: #2ecc71;
+            box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.16);
+        }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .api-row { display: flex; gap: 7px; }
+        .api-row input {
+            direction: ltr;
+            text-align: left;
+            font-family: monospace;
+            font-size: 12.5px;
+        }
+        .mini-btn {
+            padding: 0 12px;
+            border-radius: 11px;
+            border: 1px solid rgba(46, 204, 113, 0.5);
+            background: rgba(46, 204, 113, 0.15);
+            color: #2ecc71;
+            font-family: 'Cairo', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .hint {
+            color: #94a3b8;
+            font-size: 11px;
+            display: block;
+            margin-top: 4px;
+        }
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 14px;
+            border: none;
+            font-size: 15.5px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(90deg, #2ecc71, #16a34a);
+            color: #fff;
+            margin-top: 12px;
+            box-shadow: 0 6px 18px rgba(46, 204, 113, 0.28);
+        }
+        .btn:active { transform: scale(0.98); }
+        .note {
+            text-align: center;
+            font-size: 11.5px;
+            color: #fde047;
+            margin-top: 14px;
+            background: rgba(250, 204, 21, 0.08);
+            padding: 10px;
+            border-radius: 11px;
+            border: 1px solid rgba(250, 204, 21, 0.4);
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <span class="badge">ربط فوري عبر API</span>
+            <h1>جهّز بوت الأرقام الخاص بك</h1>
+            <p class="subtitle">ارفع الملف على استضافتك وتحكم في الأسعار والرقم مباشرة</p>
+        </div>
+
+        <div class="info-box">
+            ✅ سحب الأرقام المتاحة تلقائياً فور تشغيل الملف<br>
+            ✅ تعديل سعر كل نوع أو زيادة موحدة من أمر <b>/admin</b><br>
+            ✅ تغيير رقم فودافون كاش في أي وقت بدون تعديل الكود
+        </div>
+
+        <div class="section-title">1) بيانات البوت والمالك</div>
+        <div class="input-group">
+            <label>اسم البوت</label>
+            <input type="text" id="bot-name" placeholder="مثال: بوت الأرقام السريع">
+        </div>
+        <div class="input-group">
+            <label>توكن البوت (من BotFather)</label>
+            <input type="text" id="bot-token" dir="ltr" placeholder="123456789:ABCdefGhIJKlm...">
+        </div>
+        <div class="input-group">
+            <label>الأيدي الخاص بك (Admin ID)</label>
+            <input type="number" id="user-id" dir="ltr" placeholder="12345678">
+        </div>
+
+        <div class="section-title">2) الدفع والتسعير المبدئي</div>
+        <div class="grid-2">
+            <div class="input-group">
+                <label>فودافون كاش</label>
+                <input type="tel" id="wallet-number" dir="ltr" placeholder="010xxxxxxxx">
+            </div>
+            <div class="input-group">
+                <label>رقم الواتساب</label>
+                <input type="tel" id="whatsapp" dir="ltr" placeholder="010xxxxxxxx">
+            </div>
+        </div>
+        <div class="grid-2">
+            <div class="input-group">
+                <label>طريقة التسعير</label>
+                <select id="markup-type">
+                    <option value="fixed">زيادة ثابتة (جنيه)</option>
+                    <option value="percent">نسبة مئوية (%)</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>مقدار الربح المبدئي</label>
+                <input type="number" id="markup-value" min="0" step="0.5" value="5">
+            </div>
+        </div>
+
+        <div class="section-title">3) مفتاح الربط بالمتجر الرئيسي</div>
+        <div class="input-group">
+            <label>API Key</label>
+            <div class="api-row">
+                <input type="text" id="api-key" readonly>
+                <button type="button" class="mini-btn" onclick="generateApiKey()">توليد</button>
+                <button type="button" class="mini-btn" onclick="copyApiKey()">نسخ</button>
+            </div>
+            <span class="hint">يُحفظ داخل ملف البوت لسحب الأرقام المتاحة والتحقق من رصيدك.</span>
+        </div>
+
+        <button class="btn" onclick="submitRequest()">إنشاء طلب البوت ومفتاح الربط</button>
+
+        <div class="note">
+            البوت مجاني بالكامل؛ أي طلب شراء من عملائك يُخصم بسعر الجملة من رصيدك في المتجر الرئيسي والفرق ربحك الصافي.
+        </div>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+
+        function generateApiKey() {
+            const bytes = new Uint8Array(16);
+            crypto.getRandomValues(bytes);
+            const hex = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+            document.getElementById('api-key').value = 'slime_' + hex;
+        }
+
+        function copyApiKey() {
+            const key = document.getElementById('api-key').value;
+            if (!key) return;
+            navigator.clipboard.writeText(key).then(() => {
+                tg.showAlert("تم نسخ مفتاح الربط بنجاح.");
+            }).catch(() => {
+                tg.showAlert("انسخ المفتاح يدوياً من الخانة.");
+            });
+        }
+
+        if (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) {
+            document.getElementById('user-id').value = tg.initDataUnsafe.user.id;
+        }
+        generateApiKey();
+
+        function submitRequest() {
+            const botName = document.getElementById('bot-name').value.trim();
+            const botToken = document.getElementById('bot-token').value.trim();
+            const userId = document.getElementById('user-id').value.trim();
+            const walletNumber = document.getElementById('wallet-number').value.trim();
+            const whatsapp = document.getElementById('whatsapp').value.trim();
+            const markupType = document.getElementById('markup-type').value;
+            const markupValue = parseFloat(document.getElementById('markup-value').value) || 0;
+            const apiKey = document.getElementById('api-key').value.trim();
+
+            if (!botName || !botToken || !userId || !walletNumber || !whatsapp || !apiKey) {
+                tg.showAlert("يرجى ملء جميع الخانات أولاً.");
+                return;
+            }
+            if (!botToken.includes(':')) {
+                tg.showAlert("تأكد من صحة توكن البوت القادم من BotFather.");
+                return;
+            }
+            if (!/^01\d{9}$/.test(walletNumber) || !/^01\d{9}$/.test(whatsapp)) {
+                tg.showAlert("أدخل رقم فودافون كاش وواتساب مصري صحيح (11 رقم يبدأ بـ 01).");
+                return;
+              }
+
+            tg.sendData(JSON.stringify({
+                action: "request_free_bot",
+                bot_name: botName,
+                bot_token: botToken,
+                user_id: userId,
+                wallet_number: walletNumber,
+                whatsapp: whatsapp,
+                markup_type: markupType,
+                markup_value: markupValue,
+                api_key: apiKey
+            }));
+
+            tg.close();
+        }
+    </script>
+</body>
+</html>
